@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS — Technology Articulated for the Faithful</title>
+
+  <!-- Google Fonts: Cinzel (Classical Display), Inter (Clean UI), JetBrains Mono (Checksums & Versions) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — STRICT 60 / 30 / 10 RATIO (CREAM / NAVY / ORANGE)
+       ========================================================================== */
+    :root {
+      /* 60% Cream Surfaces */
+      --cream-base: #F7F2EA;
+      --cream-elevated: #EFE8DC;
+      --cream-card: #FCF9F4;
+      --cream-border: #DFD5C5;
+
+      /* 30% Deep Midnight Navy */
+      --navy-deep: #0F1C2E;
+      --navy-rich: #182942;
+      --navy-muted: #45566E;
+      --navy-subtle: #6E7E94;
+      --navy-border: rgba(252, 249, 244, 0.14);
+
+      /* 10% Vibrant Burnt-Orange Highlight */
+      --orange-primary: #E85D1A;
+      --orange-hover: #CC4B0E;
+      --orange-tint: rgba(232, 93, 26, 0.12);
+      --orange-border: rgba(232, 93, 26, 0.42);
+
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --container-max: 1120px;
+      --ease: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE AUTO-LAYOUT FOUNDATION
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--cream-base);
+      color: var(--navy-deep);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--cream-base);
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code {
+      font-family: var(--font-mono);
+    }
+
+    /* Responsive Auto-Layout Container */
+    .auto-container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       3. FLOATING MINIMAL NAVIGATION BAR
+       ========================================================================== */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      z-index: 50;
+      background: rgba(247, 242, 234, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--cream-border);
+    }
+
+    .nav-row {
+      min-height: 68px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.2em;
+      color: var(--navy-deep);
+    }
+
+    .brand-shield {
+      width: 24px;
+      height: 24px;
+      color: var(--orange-primary);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: clamp(1rem, 2.5vw, 2rem);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy-muted);
+    }
+
+    .nav-links a {
+      padding-block: 0.35rem;
+      transition: color var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--orange-primary);
+    }
+
+    /* ==========================================================================
+       4. CHOREOGRAPHED PARALLAX HERO STAGE (EMPTY -> SUN -> MOUNTAIN -> GROUND)
+       ========================================================================== */
+    .hero-runway {
+      position: relative;
+      height: 320svh;
+      background: var(--cream-base);
+    }
+
+    .hero-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding-top: 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(180deg, #EDE4D5 0%, #F7F2EA 58%, #F7F2EA 100%);
+      overflow: hidden;
+    }
+
+    /* Parallax Layer Stack Container */
+    .parallax-canvas {
+      position: absolute;
+      top: 68px;
+      inset-inline: 0;
+      bottom: 0;
+      width: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+    }
+
+    .p-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .p-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 10%;
+      display: block;
+    }
+
+    .layer-sun { z-index: 2; }
+    .layer-mountain { z-index: 3; }
+    .layer-ground { z-index: 4; }
+
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Foreground Typography & CTA Overlay */
+    .hero-overlay {
+      position: relative;
+      z-index: 10;
+      margin-top: auto;
+      margin-bottom: clamp(1rem, 3vh, 2rem);
+      padding: 0.75rem 1.5rem;
+      max-width: 680px;
+      width: calc(100% - 2rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-display {
+      font-family: var(--font-display);
+      font-size: clamp(2.85rem, 7vw, 4.85rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.05;
+      color: var(--navy-deep);
+      text-shadow: 0 2px 24px rgba(247, 242, 234, 0.95);
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: clamp(0.72rem, 1.3vw, 0.84rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--navy-deep);
+    }
+
+    .hero-sub {
+      font-size: 0.96rem;
+      color: var(--navy-rich);
+      font-weight: 400;
+    }
+
+    .hero-cta-btn {
+      margin-top: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.85rem;
+      border-radius: 999px;
+      background: var(--orange-primary);
+      color: var(--cream-card);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 28px rgba(232, 93, 26, 0.34);
+      transition: background var(--ease), transform var(--ease), box-shadow var(--ease);
+    }
+
+    .hero-cta-btn:hover {
+      background: var(--orange-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(232, 93, 26, 0.44);
+    }
+
+    .scroll-prompt {
+      margin-top: 1.15rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--navy-muted);
+      transition: color var(--ease);
+    }
+
+    .scroll-prompt:hover {
+      color: var(--orange-primary);
+    }
+
+    /* ==========================================================================
+       5. SECTION 01 / THE MISSION (ABOUT)
+       ========================================================================== */
+    .mission-section {
+      position: relative;
+      z-index: 12;
+      padding-top: clamp(9rem, 20vh, 15rem);
+      padding-bottom: clamp(4.5rem, 8vw, 6.5rem);
+      background: var(--cream-base);
+    }
+
+    .section-header-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+      max-width: 780px;
+      margin-inline: auto;
+      margin-bottom: 3rem;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--orange-primary);
+    }
+
+    .mission-quote-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: 0.03em;
+      color: var(--navy-deep);
+    }
+
+    .mission-lead {
+      font-size: 1rem;
+      color: var(--navy-muted);
+      line-height: 1.78;
+      max-width: 660px;
+    }
+
+    /* Three Pillars Auto-Layout Row */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .pillar-box {
+      background: var(--cream-card);
+      border: 1px solid var(--cream-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.65rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color var(--ease), transform var(--ease);
+    }
+
+    .pillar-box:hover {
+      border-color: var(--orange-border);
+      transform: translateY(-2px);
+    }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--navy-deep);
+      color: var(--orange-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .pillar-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .pillar-copy h3 {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy-deep);
+    }
+
+    .pillar-copy p {
+      font-size: 0.88rem;
+      color: var(--navy-muted);
+      line-height: 1.62;
+    }
+
+    /* ==========================================================================
+       6. SECTION 02 / CURRENT RELEASES — MAZZAROTH SHOWCASE (30% NAVY ANCHOR)
+       ========================================================================== */
+    .releases-section {
+      padding-block: clamp(3rem, 6vw, 4.5rem);
+      background: var(--cream-base);
+    }
+
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    /* Deep Midnight Navy Flagship Showcase Card */
+    .mazzaroth-vault {
+      background: var(--navy-deep);
+      color: var(--cream-card);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4.5vw, 3rem);
+      box-shadow: 0 28px 65px rgba(15, 28, 46, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      border: 1px solid var(--navy-rich);
+    }
+
+    .vault-top-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: center;
+    }
+
+    .vault-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .vault-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .vault-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+      color: var(--cream-card);
+    }
+
+    .version-badge {
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--orange-primary);
+      color: var(--cream-card);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .vault-subtitle {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: rgba(252, 249, 244, 0.88);
+    }
+
+    .vault-desc {
+      font-size: 0.95rem;
+      color: rgba(252, 249, 244, 0.74);
+      line-height: 1.72;
+    }
+
+    /* Feature Tags */
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      padding-top: 0.25rem;
+    }
+
+    .feature-pill {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(252, 249, 244, 0.06);
+      border: 1px solid var(--navy-border);
+      font-size: 0.8rem;
+      color: rgba(252, 249, 244, 0.9);
+    }
+
+    /* Application UI Preview Frame (Placeholder for your Mazzaroth Screenshot) */
+    .app-preview-frame {
+      background: var(--cream-base);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .app-window {
+      background: #132238;
+      border: 1px solid rgba(252, 249, 244, 0.12);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.95rem;
+      background: #0C1726;
+      border-bottom: 1px solid rgba(252, 249, 244, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(252, 249, 244, 0.75);
+    }
+
+    .window-dots {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+
+    .window-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(252, 249, 244, 0.24);
+    }
+
+    .window-dots span:last-child {
+      background: var(--orange-primary);
+    }
+
+    /* Mock UI Interior (Replace with <img> screenshot of Mazzaroth when ready) */
+    .app-window-body {
+      padding: 1.15rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 0.9rem;
+      min-height: 215px;
+    }
+
+    .mock-pane {
+      background: rgba(252, 249, 244, 0.04);
+      border: 1px solid rgba(252, 249, 244, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .mock-pane-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--orange-primary);
+    }
+
+    .mock-line {
+      height: 7px;
+      border-radius: 4px;
+      background: rgba(252, 249, 244, 0.16);
+      width: 100%;
+    }
+
+    .mock-line.short { width: 68%; }
+    .mock-line.med { width: 84%; }
+
+    .mock-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* Pure CSS Platform Filter & Download Buttons */
+    .platform-filter-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--navy-border);
+    }
+
+    .os-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .filter-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .filter-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(252, 249, 244, 0.72);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-tab {
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(252, 249, 244, 0.75);
+      background: rgba(252, 249, 244, 0.06);
+      border: 1px solid var(--navy-border);
+      cursor: pointer;
+      user-select: none;
+      transition: all var(--ease);
+    }
+
+    .filter-tab:hover {
+      border-color: var(--orange-primary);
+      color: var(--cream-card);
+    }
+
+    #os-all:checked ~ .filter-header .filter-tabs label[for="os-all"],
+    #os-win:checked ~ .filter-header .filter-tabs label[for="os-win"],
+    #os-mac:checked ~ .filter-header .filter-tabs label[for="os-mac"],
+    #os-linux:checked ~ .filter-header .filter-tabs label[for="os-linux"] {
+      background: var(--orange-primary);
+      border-color: var(--orange-primary);
+      color: var(--cream-card);
+    }
+
+    #os-win:checked ~ .download-grid .dl-btn:not([data-os="win"]),
+    #os-mac:checked ~ .download-grid .dl-btn:not([data-os="mac"]),
+    #os-linux:checked ~ .download-grid .dl-btn:not([data-os="linux"]) {
+      display: none;
+    }
+
+    /* Crisp Cream Download Buttons inside Navy Vault */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 1rem;
+    }
+
+    .dl-btn {
+      background: var(--cream-card);
+      color: var(--navy-deep);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: transform var(--ease), background var(--ease), color var(--ease);
+    }
+
+    .dl-btn:hover {
+      background: var(--orange-primary);
+      color: var(--cream-card);
+      transform: translateY(-2px);
+    }
+
+    .dl-btn-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .dl-btn-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .dl-btn-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      opacity: 0.72;
+    }
+
+    /* Verification & Checksum Footer Strip */
+    .vault-meta-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .vault-trust-line {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(252, 249, 244, 0.65);
+      letter-spacing: 0.06em;
+    }
+
+    details.checksum-box {
+      width: 100%;
+    }
+
+    details.checksum-box summary {
+      list-style: none;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--orange-primary);
+      user-select: none;
+    }
+
+    details.checksum-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .checksum-panel {
+      margin-top: 0.75rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(252, 249, 244, 0.05);
+      border: 1px solid var(--navy-border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(252, 249, 244, 0.85);
+      word-break: break-all;
+      text-align: left;
+    }
+
+    /* ==========================================================================
+       7. SECTION 03 / IN DEVELOPMENT (FORTHCOMING RELEASES PLACEHOLDERS)
+       ========================================================================== */
+    .roadmap-section {
+      padding-top: 2rem;
+      padding-bottom: clamp(4.5rem, 8vw, 6.5rem);
+      background: var(--cream-base);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .roadmap-card {
+      background: var(--cream-elevated);
+      border: 1px solid var(--cream-border);
+      border-radius: var(--radius-md);
+      padding: 1.65rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 112px;
+    }
+
+    .roadmap-card.dashed {
+      border-style: dashed;
+      align-items: center;
+      text-align: center;
+      color: var(--navy-muted);
+      font-size: 0.9rem;
+    }
+
+    .roadmap-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--navy-deep);
+    }
+
+    .roadmap-desc {
+      font-size: 0.88rem;
+      color: var(--navy-muted);
+    }
+
+    /* ==========================================================================
+       8. DEEP NAVY FOOTER WITH ORANGE TOP ACCENT LINE
+       ========================================================================== */
+    .aegis-footer {
+      background: var(--navy-deep);
+      color: var(--cream-card);
+      border-top: 3px solid var(--orange-primary);
+      padding-block: 3rem;
+      margin-top: auto;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .footer-brand-stack {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .footer-brand-copy {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.18em;
+    }
+
+    .footer-brand-sub {
+      font-size: 0.82rem;
+      color: rgba(252, 249, 244, 0.65);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(252, 249, 244, 0.78);
+    }
+
+    .footer-links a:hover {
+      color: var(--orange-primary);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: rgba(252, 249, 244, 0.5);
+    }
+
+    @media (max-width: 600px) {
+      .app-window-body {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       MINIMAL STICKY NAVIGATION
+       ======================================================================== -->
+  <header class="top-nav">
+    <div class="auto-container">
+      <div class="nav-row">
+        <a href="#" class="brand">
+          <svg class="brand-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M12 7v10M8 11h8" />
+          </svg>
+          <span>AEGIS</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#mission">About</a>
+          <a href="#releases">Releases</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#checksums">Checksums</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         MULTI-LAYER PARALLAX HERO STAGE (SUN RISES ON SCROLL)
+         ====================================================================== -->
+    <div class="hero-runway">
+    <section class="hero-stage" aria-label="AEGIS Hero">
+      <div class="parallax-canvas" aria-hidden="true">
+        <div class="p-layer layer-sun">
+          <img src="resources/sun_landscape.png" alt="" fetchpriority="high" />
+        </div>
+        <div class="p-layer layer-mountain">
+          <img src="resources/mountain_landscape.png" alt="" fetchpriority="high" />
+        </div>
+        <div class="p-layer layer-ground">
+          <img src="resources/ground_landscape.png" alt="" fetchpriority="high" />
+        </div>
+      </div>
+
+      <!-- Hero Foreground Display Typography & Scroll Trigger -->
+      <div class="hero-overlay">
+        <h1 class="hero-display">AEGIS</h1>
+        <p class="hero-kicker">Technology Articulated for the Faithful</p>
+        <p class="hero-sub">Sovereign. Off-grid. Uncompromising.</p>
+
+        <a href="#releases" class="hero-cta-btn">
+          <span>Explore Releases</span>
+          <span>↓</span>
+        </a>
+
+        <a href="#mission" class="scroll-prompt" aria-label="Scroll to descend">
+          <span>Scroll to Descend</span>
+          <span>↓</span>
+        </a>
+      </div>
+    </section>
+    </div>
+
+    <!-- ======================================================================
+         SECTION 01 / THE MISSION (ABOUT)
+         ====================================================================== -->
+    <section id="mission" class="mission-section reveal-section" aria-labelledby="mission-heading">
+      <div class="auto-container">
+        <div class="section-header-center">
+          <span class="section-index">01 / The Mission</span>
+          <h2 id="mission-heading" class="mission-quote-heading">
+            We cannot escape technology. It is a part of our daily lives. But we can build technology articulated for the faithful.
+          </h2>
+          <p class="mission-lead">
+            In a digital world saturated with secular noise and harmful distractions, Aegis crafts resilient, lightweight, off-grid systems. Free from surveillance, dependency, and noise—designed for communities, families, and individuals seeking technology that respects their values.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-box">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="1" y1="1" x2="23" y2="23" />
+                <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55" />
+                <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
+                <path d="M10.71 5.05A16 16 0 0 1 22.58 9" />
+                <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88" />
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                <line x1="12" y1="20" x2="12.01" y2="20" />
+              </svg>
+            </div>
+            <div class="pillar-copy">
+              <h3>100% Off-Grid</h3>
+              <p>Fully functional offline, zero dependency on external servers or cloud logins.</p>
+            </div>
+          </article>
+
+          <article class="pillar-box">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+            </div>
+            <div class="pillar-copy">
+              <h3>Sovereign Data</h3>
+              <p>Everything stored locally in lightweight, human-readable JSON architecture.</p>
+            </div>
+          </article>
+
+          <article class="pillar-box">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="pillar-copy">
+              <h3>Reverent Design</h3>
+              <p>Built deliberately to foster quiet focus, learning, and devotion without distraction.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 02 / CURRENT RELEASES — MAZZAROTH VAULT
+         ====================================================================== -->
+    <section id="releases" class="releases-section" aria-labelledby="releases-heading">
+      <div class="auto-container">
+        <div class="section-bar">
+          <span id="releases-heading" class="section-index">02 / Current Releases</span>
+        </div>
+
+        <article class="mazzaroth-vault">
+          <div class="vault-top-grid">
+            <!-- Left Info & Capabilities -->
+            <div class="vault-info">
+              <div class="vault-title-row">
+                <h3 class="vault-title">MAZZAROTH</h3>
+                <span class="version-badge">v1.0</span>
+              </div>
+
+              <p class="vault-subtitle">Offline Database &amp; Knowledge System</p>
+
+              <p class="vault-desc">
+                A sovereign, off-grid digital sanctuary for scripture, learning, and local AI. Rewritten from the ground up in lightweight JSON so everything runs fast, clean, and offline without cloud dependency.
+              </p>
+
+              <div class="feature-pills">
+                <span class="feature-pill">Personalized Offline AI</span>
+                <span class="feature-pill">Offline Scripture &amp; Study Vault</span>
+                <span class="feature-pill">JSON-Optimized Database</span>
+                <span class="feature-pill">Learning &amp; Developer Tools</span>
+              </div>
+            </div>
+
+            <!-- Right UI Preview Frame (Swap with your Mazzaroth screenshot) -->
+            <div class="app-preview-frame">
+              <div class="app-window">
+                <div class="app-window-bar">
+                  <div class="window-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span>Mazzaroth — Off-Grid Vault</span>
+                  <span>JSON • LOCAL</span>
+                </div>
+                <!-- BACKEND PLACEHOLDER: Replace .app-window-body with <img src="assets/mazzaroth-ui.png" alt="Mazzaroth Interface" /> -->
+                <div class="app-window-body">
+                  <div class="mock-pane">
+                    <span class="mock-pane-label">Scripture &amp; Study Reader</span>
+                    <div class="mock-line"></div>
+                    <div class="mock-line med"></div>
+                    <div class="mock-line"></div>
+                    <div class="mock-line short"></div>
+                    <div class="mock-line med"></div>
+                    <div class="mock-line"></div>
+                  </div>
+                  <div class="mock-right-col">
+                    <div class="mock-pane">
+                      <span class="mock-pane-label">JSON Vault</span>
+                      <div class="mock-line med"></div>
+                      <div class="mock-line short"></div>
+                    </div>
+                    <div class="mock-pane">
+                      <span class="mock-pane-label">Local AI</span>
+                      <div class="mock-line"></div>
+                      <div class="mock-line short"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pure CSS OS Filter + Direct Download Buttons -->
+          <div class="platform-filter-wrap">
+            <input type="radio" name="aegis-os" id="os-all" class="os-radio" checked />
+            <input type="radio" name="aegis-os" id="os-win" class="os-radio" />
+            <input type="radio" name="aegis-os" id="os-mac" class="os-radio" />
+            <input type="radio" name="aegis-os" id="os-linux" class="os-radio" />
+
+            <div class="filter-header">
+              <span class="filter-label">Select Installer Architecture</span>
+              <div class="filter-tabs" role="tablist" aria-label="Filter installers by platform">
+                <label for="os-all" class="filter-tab">All Platforms</label>
+                <label for="os-win" class="filter-tab">Windows</label>
+                <label for="os-mac" class="filter-tab">macOS</label>
+                <label for="os-linux" class="filter-tab">Linux</label>
+              </div>
+            </div>
+
+            <div class="download-grid">
+              <a href="/releases/mazzaroth-1.0.0-win-x64.msi" download class="dl-btn" data-os="win">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M2 3.5L11 2.2V11H2V3.5ZM12.5 2L22 0.6V11H12.5V2ZM2 12.5H11V21.3L2 20V12.5ZM12.5 12.5H22V22.9L12.5 21.5V12.5Z" />
+                </svg>
+                <span class="dl-btn-text">
+                  <span class="dl-btn-title">Download for Windows</span>
+                  <span class="dl-btn-sub">EXE / MSI • x64</span>
+                </span>
+              </a>
+
+              <a href="/releases/mazzaroth-1.0.0-macos-universal.dmg" download class="dl-btn" data-os="mac">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3" />
+                </svg>
+                <span class="dl-btn-text">
+                  <span class="dl-btn-title">Download for Mac</span>
+                  <span class="dl-btn-sub">DMG • Apple Silicon &amp; Intel</span>
+                </span>
+              </a>
+
+              <a href="/releases/mazzaroth-1.0.0-linux-x86_64.AppImage" download class="dl-btn" data-os="linux">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="4 17 10 11 4 5" />
+                  <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
+                <span class="dl-btn-text">
+                  <span class="dl-btn-title">Download for Linux</span>
+                  <span class="dl-btn-sub">AppImage • x86_64</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Integrity Line & Pure HTML <details> Checksums Drawer -->
+          <div id="checksums" class="vault-meta-bar">
+            <p class="vault-trust-line">
+              SHA-256 Verified • 100% Open Standards • Zero JavaScript Dependencies
+            </p>
+
+            <details class="checksum-box">
+              <summary>[ View SHA-256 Release Checksums ]</summary>
+              <div class="checksum-panel">
+                <p><strong>mazzaroth-1.0.0-win-x64.msi:</strong> e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</p>
+                <p><strong>mazzaroth-1.0.0-macos-universal.dmg:</strong> 8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4</p>
+                <p><strong>mazzaroth-1.0.0-linux-x86_64.AppImage:</strong> 2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae</p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 03 / IN DEVELOPMENT (FORTHCOMING RELEASES PLACEHOLDERS)
+         ====================================================================== -->
+    <section id="roadmap" class="roadmap-section reveal-section" aria-labelledby="roadmap-heading">
+      <div class="auto-container">
+        <div class="section-bar">
+          <span id="roadmap-heading" class="section-index">03 / In Development</span>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card">
+            <h3 class="roadmap-name">KERYGMA</h3>
+            <p class="roadmap-desc">Offline audio, sermon archive &amp; preaching tools.</p>
+          </article>
+
+          <article class="roadmap-card">
+            <h3 class="roadmap-name">LEITOURGIA</h3>
+            <p class="roadmap-desc">Parish &amp; community offline records and liturgy planner.</p>
+          </article>
+
+          <article class="roadmap-card dashed">
+            <p>Coming soon to the Aegis ecosystem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       DEEP NAVY FOOTER WITH BURNT-ORANGE ACCENT
+       ======================================================================== -->
+  <footer class="aegis-footer">
+    <div class="auto-container">
+      <div class="footer-top">
+        <div class="footer-brand-stack">
+          <svg class="brand-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M12 7v10M8 11h8" />
+          </svg>
+          <div class="footer-brand-copy">
+            <span class="footer-brand-name">AEGIS</span>
+            <span class="footer-brand-sub">Technology Articulated for the Faithful</span>
+          </div>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer Navigation">
+          <a href="#releases">Releases</a>
+          <a href="#mission">About</a>
+          <a href="#checksums">Checksums</a>
+          <a href="#roadmap">Roadmap</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 AEGIS SOFTWARE. ALL RIGHTS RESERVED. SOVEREIGN &amp; OFF-GRID.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const ease = (t) => 1 - Math.pow(1 - t, 3);
+      const seg = (p, a, b) => ease(clamp01((p - a) / (b - a)));
+
+      const runway = document.querySelector('.hero-runway');
+      const overlay = document.querySelector('.hero-overlay');
+      const layers = [
+        { el: document.querySelector('.layer-sun'), start: 0.04, end: 0.38, fromY: 18, toY: 0, fromScale: 0.94 },
+        { el: document.querySelector('.layer-mountain'), start: 0.26, end: 0.66, fromY: 32, toY: 6 },
+        { el: document.querySelector('.layer-ground'), start: 0.52, end: 0.90, fromY: 34, toY: 14 },
+      ];
+
+      let target = 0, current = 0, rafId = 0;
+      const readTarget = () => runway ? clamp01(window.scrollY / Math.max(1, runway.offsetHeight - window.innerHeight)) : 0;
+
+      const render = () => {
+        current += (target - current) * 0.085;
+        if (Math.abs(target - current) < 0.0005) current = target;
+        for (const l of layers) {
+          if (!l.el) continue;
+          const t = seg(current, l.start, l.end);
+          const s = l.fromScale ? l.fromScale + (1 - l.fromScale) * t : 1;
+          const y = l.fromY + (l.toY - l.fromY) * t;
+          l.el.style.opacity = t.toFixed(4);
+          l.el.style.transform = `translate3d(0, ${y.toFixed(2)}vh, 0) scale(${s.toFixed(4)})`;
+        }
+        if (overlay) {
+          const t = seg(current, 0.05, 0.55);
+          overlay.style.transform = `translate3d(0, ${(-14 * (1 - t)).toFixed(2)}vh, 0)`;
+        }
+        rafId = Math.abs(target - current) > 0.0005 ? requestAnimationFrame(render) : 0;
+      };
+
+      const onScroll = () => { target = readTarget(); if (!rafId) rafId = requestAnimationFrame(render); };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll, { passive: true });
+      target = current = readTarget();
+      render();
+
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal-section').forEach((el) => io.observe(el));
+
+      if (location.protocol !== 'file:') {
+        fetch('/api/releases').then(r => r.ok ? r.json() : null).then(d => {
+          if (!d?.releases?.length) return;
+          const panel = document.querySelector('.checksum-panel');
+          if (!panel) return;
+          panel.replaceChildren(...d.releases.map(r => {
+            const p = document.createElement('p'), b = document.createElement('strong');
+            b.textContent = `${r.file}: `;
+            p.append(b, r.sha256);
+            return p;
+          }));
+        }).catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

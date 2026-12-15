@@ -1,0 +1,4 @@
+target/
+releases/
+resources/*_layer.*
+resources/background_landscape.jpeg
